@@ -1,0 +1,55 @@
+# NVIDIA source trees and archives downloaded by install.sh for any supported
+# driver version, plus the copies it moves aside on re-download.
+open-gpu-kernel-modules-*/
+open-gpu-kernel-modules-*.tar.gz
+NVIDIA-*/
+NVIDIA-*.tar.xz
+NVIDIA-kernel-module-source-*/
+NVIDIA-kernel-module-source-*.tar.*
+artifacts/
+
+# Local agent configuration and cloud credentials.
+.agents/
+.codex/
+.aws/
+
+linux/rm_pipeline_shim/build/
+linux/preboot/build/
+linux/preboot/kernel/*.o
+linux/preboot/kernel/*.ko
+linux/preboot/kernel/*.mod
+linux/preboot/kernel/*.mod.c
+linux/preboot/kernel/.*.cmd
+linux/preboot/kernel/Module.symvers
+linux/preboot/kernel/modules.order
+
+# Python helper bytecode.
+__pycache__/
+*.py[cod]
+
+# Windows tree build outputs (see windows/README.md)
+windows/release-fork/
+windows/release/
+windows/release-assets/
+windows/build-linux/
+windows/tools/unlock40x/*.o
+windows/tools/unlock40x/*.so
+windows/tools/unlock40x/unlock40x_v70.efi
+
+# Locally signed EFI copies (see windows/tools/unlock40x/sign_efi.sh).
+# A signature is bound to the signer's private key, so these are per-machine
+# files: committing one would break the reproducible-build hash and would be
+# unverifiable for everyone else.
+windows/tools/unlock40x/*.signed.efi
+
+# Prebuilt executables are published through GitHub Releases (with SHA256SUMS.txt),
+# not committed. CI and windows/tools/build_release.bat build them from source.
+*.exe
+
+# Userspace pipeline patch: the patched library is a modified copy of NVIDIA's
+# proprietary libnvidia-glcore.so and is generated locally, never committed.
+cmp_glcore_patch/patch_glcore
+cmp_glcore_patch/libnvidia-glcore.so*
+
+# Rust EFI port build outputs.
+windows/efi-rust/target/
